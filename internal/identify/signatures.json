@@ -1,0 +1,82 @@
+[
+  {
+    "name": "mbedtls",
+    "supplier": "Mbed TLS project (TrustedFirmware.org)",
+    "license": "Apache-2.0",
+    "purl": "pkg:github/Mbed-TLS/mbedtls@{version}",
+    "cpe": "cpe:2.3:a:arm:mbed_tls:{version}:*:*:*:*:*:*:*",
+    "versionRegex": ["[Mm]bed TLS (\\d+\\.\\d+\\.\\d+)"],
+    "symbols": ["mbedtls_*"],
+    "minMatches": 1
+  },
+  {
+    "name": "zlib",
+    "supplier": "Jean-loup Gailly and Mark Adler",
+    "license": "Zlib",
+    "purl": "pkg:github/madler/zlib@{version}",
+    "cpe": "cpe:2.3:a:zlib:zlib:{version}:*:*:*:*:*:*:*",
+    "versionRegex": ["(?:deflate|inflate) (\\d+\\.\\d+(?:\\.\\d+)*) Copyright"],
+    "symbols": ["deflateInit_", "deflateInit2_", "inflateInit_", "inflateInit2_", "zlibVersion"],
+    "minMatches": 2
+  },
+  {
+    "name": "openssl",
+    "supplier": "OpenSSL Software Foundation",
+    "license": "Apache-2.0",
+    "purl": "pkg:generic/openssl@{version}",
+    "cpe": "cpe:2.3:a:openssl:openssl:{version}:*:*:*:*:*:*:*",
+    "versionRegex": ["OpenSSL (\\d+\\.\\d+\\.\\d+[a-z]?)\\s"],
+    "symbols": ["OPENSSL_init_ssl", "OPENSSL_init_crypto", "SSL_CTX_new", "EVP_EncryptInit_ex"],
+    "minMatches": 2
+  },
+  {
+    "name": "curl",
+    "supplier": "curl project",
+    "license": "curl",
+    "purl": "pkg:generic/curl@{version}",
+    "cpe": "cpe:2.3:a:haxx:libcurl:{version}:*:*:*:*:*:*:*",
+    "versionRegex": ["libcurl/(\\d+\\.\\d+\\.\\d+)"],
+    "symbols": ["curl_easy_init", "curl_easy_perform", "curl_global_init"],
+    "minMatches": 2
+  },
+  {
+    "name": "wolfssl",
+    "supplier": "wolfSSL Inc.",
+    "purl": "pkg:github/wolfSSL/wolfssl@{version}",
+    "cpe": "cpe:2.3:a:wolfssl:wolfssl:{version}:*:*:*:*:*:*:*",
+    "symbols": ["wolfSSL_Init", "wolfSSL_CTX_new", "wolfSSL_connect"],
+    "minMatches": 2
+  },
+  {
+    "name": "freertos-kernel",
+    "supplier": "Amazon / FreeRTOS project",
+    "license": "MIT",
+    "purl": "pkg:github/FreeRTOS/FreeRTOS-Kernel@{version}",
+    "symbols": ["xTaskCreate", "xTaskCreateStatic", "vTaskStartScheduler", "xQueueGenericSend", "vTaskDelay"],
+    "minMatches": 2
+  },
+  {
+    "name": "lwip",
+    "supplier": "lwIP project",
+    "license": "BSD-3-Clause",
+    "purl": "pkg:generic/lwip@{version}",
+    "symbols": ["lwip_init", "tcp_new", "netif_add", "pbuf_alloc", "udp_new"],
+    "minMatches": 2
+  },
+  {
+    "name": "littlefs",
+    "supplier": "littlefs project",
+    "license": "BSD-3-Clause",
+    "purl": "pkg:github/littlefs-project/littlefs@{version}",
+    "symbols": ["lfs_mount", "lfs_format", "lfs_file_open"],
+    "minMatches": 2
+  },
+  {
+    "name": "cjson",
+    "supplier": "Dave Gamble and cJSON contributors",
+    "license": "MIT",
+    "purl": "pkg:github/DaveGamble/cJSON@{version}",
+    "symbols": ["cJSON_Parse", "cJSON_Delete", "cJSON_Print"],
+    "minMatches": 2
+  }
+]

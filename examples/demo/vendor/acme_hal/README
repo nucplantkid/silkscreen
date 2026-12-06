@@ -1,0 +1,2 @@
+Pretend this is a prebuilt, unversioned vendor HAL (libacme_hal.a) that the
+chip vendor ships as a binary. build.sh compiles it once to simulate that.

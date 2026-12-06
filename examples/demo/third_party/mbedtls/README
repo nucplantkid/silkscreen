@@ -1,0 +1,2 @@
+Tiny STAND-IN for Mbed TLS so the demo builds without network access.
+Only function names and the version banner mimic the real library.

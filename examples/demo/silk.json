@@ -1,0 +1,4 @@
+{
+  "product": { "name": "acme-sensor-fw", "version": "1.4.0", "supplier": "Example Devices GmbH" },
+  "components": []
+}

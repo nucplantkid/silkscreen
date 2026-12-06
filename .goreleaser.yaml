@@ -1,0 +1,38 @@
+# Release with:  git tag v0.2.0 && git push --tags   (the GitHub workflow runs GoReleaser)
+# Local dry run: goreleaser release --snapshot --clean
+version: 2
+
+project_name: silkscreen
+
+builds:
+  - main: ./cmd/silk
+    binary: silk
+    env: [CGO_ENABLED=0]
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    flags: [-trimpath]
+    ldflags: ["-s -w -X main.toolVersion={{ .Version }}"]
+
+archives:
+  # Asset names must match install.sh / install.ps1: silk_<os>_<arch>.tar.gz|zip
+  - name_template: "silk_{{ .Os }}_{{ .Arch }}"
+    formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    files: [README.md, LICENSE*]
+
+checksum:
+  name_template: checksums.txt
+  algorithm: sha256
+
+# Keyless signing of checksums.txt with Sigstore (needs id-token: write in the workflow).
+signs:
+  - cmd: cosign
+    artifacts: checksum
+    signature: "${artifact}.sig"
+    certificate: "${artifact}.pem"
+    args: ["sign-blob", "--yes", "--output-signature=${signature}", "--output-certificate=${certificate}", "${artifact}"]
+
+changelog:
+  use: github

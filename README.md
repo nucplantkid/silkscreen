@@ -123,3 +123,7 @@ examples/demo        two-SKU demo with a stand-in TLS library and a "vendor blob
 - Thin archives (`!<thin>`) are not hashed.
 - `signatures.json` is a starter set. Check the CPE templates against NVD before relying on them for vulnerability matching.
 - The output has not yet been validated against the official CycloneDX JSON schema. Add `cyclonedx-cli validate` to CI.
+
+## License
+
+[MIT](LICENSE)
